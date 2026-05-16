@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | PhulPankharu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PP</span>
+      <span>PhulPankharu</span>
+    </a>
+    <nav class="main-nav" aria-label="Admin navigation">
+      <a href="index.html">Store</a>
+      <a href="#products">Products</a>
+      <a href="#orders">Orders</a>
+      <a href="#user-detail">User Detail</a>
+    </nav>
+    <button class="logout-button" id="logoutButton" type="button" hidden>Logout</button>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-card admin-login" id="loginPanel">
+      <p class="eyebrow">Owner login</p>
+      <h1>Admin Panel</h1>
+      <p>Login for Aniket Ghambir to add product photos and update rates.</p>
+      <form id="loginForm" class="admin-form">
+        <label>
+          Username
+          <input name="username" type="text" required placeholder="aniket">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" required placeholder="9960996099">
+        </label>
+        <div class="admin-actions">
+          <button type="submit">Login</button>
+        </div>
+      </form>
+      <p id="loginMessage" class="order-message" role="status"></p>
+    </section>
+
+    <section class="admin-card" id="products" hidden>
+      <p class="eyebrow">Owner tools</p>
+      <h2>Manage Products</h2>
+      <form id="productForm" class="admin-form">
+        <label>
+          Product name
+          <input name="name" type="text" required placeholder="Cotton Frock">
+        </label>
+        <label>
+          Rate in INR
+          <input name="price" type="number" min="1" required placeholder="699">
+        </label>
+        <label>
+          Age
+          <select name="age" required>
+            <option value="2-3">2-3 yrs</option>
+            <option value="4-5">4-5 yrs</option>
+            <option value="6">6 yrs</option>
+          </select>
+        </label>
+        <label>
+          Category
+          <select name="category" required>
+            <option value="boys">Boys</option>
+            <option value="girls">Girls</option>
+            <option value="unisex">Unisex</option>
+          </select>
+        </label>
+        <label>
+          Product style
+          <select name="type" required>
+            <option value="tee">T-shirt</option>
+            <option value="dress">Dress</option>
+            <option value="overalls">Dungarees</option>
+            <option value="pajama">Pajama</option>
+            <option value="set">Set</option>
+            <option value="romper">Romper</option>
+            <option value="pants">Pants</option>
+            <option value="hoodie">Hoodie</option>
+          </select>
+        </label>
+        <label>
+          Photo
+          <input name="image" type="file" accept="image/*">
+        </label>
+        <div class="admin-actions">
+          <input type="hidden" name="id">
+          <button type="submit">Save Product</button>
+          <button type="button" id="clearForm">Add New</button>
+        </div>
+      </form>
+      <div class="admin-products" id="adminProducts"></div>
+    </section>
+
+    <section class="admin-card" id="orders" hidden>
+      <p class="eyebrow">Booked orders</p>
+      <h2>Customer Orders</h2>
+      <div class="admin-products" id="ordersList"></div>
+    </section>
+
+    <section class="admin-card" id="user-detail" hidden>
+      <p class="eyebrow">Saved customers</p>
+      <h2>User Detail</h2>
+      <div class="admin-products" id="usersList"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

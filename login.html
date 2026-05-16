@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login | PhulPankharu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PP</span>
+      <span>PhulPankharu</span>
+    </a>
+    <nav class="main-nav" aria-label="Customer navigation">
+      <a href="index.html">Store</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <button class="logout-button" id="userLogout" type="button" hidden>Logout</button>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-card admin-login">
+      <p class="eyebrow">Customer login</p>
+      <h1>My Account</h1>
+      <p>Save your contact details so checkout is faster next time.</p>
+      <form id="userLoginForm" class="admin-form">
+        <label>
+          Full name
+          <input name="name" type="text" required placeholder="Customer name">
+        </label>
+        <label>
+          Phone number
+          <input name="phone" type="tel" required placeholder="Mobile number">
+        </label>
+        <label class="full">
+          Address
+          <input name="address" type="text" required placeholder="Delivery address">
+        </label>
+        <div class="admin-actions">
+          <button type="submit">Save Login</button>
+          <a class="secondary-action" href="index.html">Continue Shopping</a>
+        </div>
+      </form>
+      <p class="order-message" id="userLoginMessage" role="status"></p>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

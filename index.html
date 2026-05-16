@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhulPankharu | Kids Clothing Ages 2-6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="PhulPankharu home">
+      <span class="brand-mark">PP</span>
+      <span>PhulPankharu</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#fit">Size Guide</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <button class="cart-button" type="button" aria-expanded="false" aria-controls="cartPanel">
+      <span aria-hidden="true">Cart</span>
+      <strong id="cartCount">0</strong>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Soft everyday outfits for ages 2-6</p>
+        <h1 id="heroTitle">Play-ready clothes for little boys and girls.</h1>
+        <p>Shop breathable cotton sets, cheerful dresses, comfy pajamas, and durable basics made for nursery days, birthday parties, and busy weekends.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#shop">Shop New Arrivals</a>
+          <a class="secondary-action" href="#collections">View Collections</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/kids-clothing-hero.png" alt="Colorful boys and girls toddler clothing displayed in a bright boutique">
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Shopping benefits">
+      <div>
+        <strong>Free shipping</strong>
+        <span>On orders above INR 999</span>
+      </div>
+      <div>
+        <strong>Easy returns</strong>
+        <span>14-day fit exchange</span>
+      </div>
+      <div>
+        <strong>Kid-tested comfort</strong>
+        <span>Soft seams and washable fabrics</span>
+      </div>
+    </section>
+
+    <section class="section-head" id="collections">
+      <p class="eyebrow">Curated by moment</p>
+      <h2>Collections parents can scan fast</h2>
+    </section>
+
+    <section class="collections-grid" aria-label="Featured collections">
+      <article class="collection tile-sun">
+        <span>01</span>
+        <h3>Sunny Day Sets</h3>
+        <p>T-shirts, shorts, skirts, and soft layers for active days.</p>
+      </article>
+      <article class="collection tile-blue">
+        <span>02</span>
+        <h3>Party Picks</h3>
+        <p>Dresses, shirts, chinos, and sweet finishing touches.</p>
+      </article>
+      <article class="collection tile-mint">
+        <span>03</span>
+        <h3>Sleep & Snuggle</h3>
+        <p>Cozy pajamas and gentle nightwear for ages 2 to 6.</p>
+      </article>
+    </section>
+
+    <section class="shop-layout" id="shop">
+      <aside class="filters" aria-label="Product filters">
+        <p class="eyebrow">Find the right fit</p>
+        <h2>Shop Kids Clothes</h2>
+        <label for="searchBox">Search</label>
+        <input id="searchBox" type="search" placeholder="Dress, tee, pajama...">
+
+        <fieldset>
+          <legend>Age</legend>
+          <div class="chip-group" data-filter-group="age">
+            <button class="chip active" type="button" data-value="all">All</button>
+            <button class="chip" type="button" data-value="2-3">2-3 yrs</button>
+            <button class="chip" type="button" data-value="4-5">4-5 yrs</button>
+            <button class="chip" type="button" data-value="6">6 yrs</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Category</legend>
+          <div class="chip-group" data-filter-group="category">
+            <button class="chip active" type="button" data-value="all">All</button>
+            <button class="chip" type="button" data-value="boys">Boys</button>
+            <button class="chip" type="button" data-value="girls">Girls</button>
+            <button class="chip" type="button" data-value="unisex">Unisex</button>
+          </div>
+        </fieldset>
+      </aside>
+
+      <section class="products-area" aria-label="Products">
+        <div class="products-toolbar">
+          <span id="resultCount">8 items</span>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </section>
+
+    <section class="fit-guide" id="fit">
+      <div>
+        <p class="eyebrow">Simple sizing</p>
+        <h2>Built for growth spurts</h2>
+        <p>Each item is sized with a comfortable everyday fit. Choose the child&apos;s current age for a neat look, or size up for longer wear.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Age</th>
+            <th>Height</th>
+            <th>Chest</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2-3 yrs</td><td>33-39 in</td><td>20-21 in</td></tr>
+          <tr><td>4-5 yrs</td><td>40-44 in</td><td>22-23 in</td></tr>
+          <tr><td>6 yrs</td><td>45-48 in</td><td>24 in</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div>
+        <p class="eyebrow">Contact us</p>
+        <h2>Need help with size, delivery, or a custom order?</h2>
+        <p>Owner: <strong>Aniket Ghambir</strong></p>
+        <p>Phone: <a href="tel:9960996099"><strong>9960996099</strong></a></p>
+        <p>Address: <strong>Sane Guruji Vasahat</strong></p>
+        <div class="social-links" aria-label="Social links">
+          <a class="social-link whatsapp" href="https://wa.me/919960996099" target="_blank" rel="noopener" aria-label="Open WhatsApp chat">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M12.04 2.5a9.42 9.42 0 0 0-8.07 14.29l-1.05 3.88 3.98-1.02A9.41 9.41 0 1 0 12.04 2.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.62 7.62 0 0 1-3.9-1.06l-.28-.16-2.36.6.63-2.28-.18-.3a7.7 7.7 0 0 1 6.09-12.2Zm-3.2 3.86c-.18 0-.47.07-.72.34-.25.28-.94.92-.94 2.24 0 1.32.97 2.6 1.1 2.78.13.18 1.88 3 4.66 4.08 2.3.9 2.78.72 3.28.67.5-.05 1.63-.67 1.86-1.32.23-.65.23-1.2.16-1.32-.07-.12-.25-.18-.53-.32-.27-.13-1.63-.8-1.88-.9-.25-.08-.44-.13-.62.14-.18.27-.72.9-.88 1.08-.16.18-.32.2-.6.07-.27-.14-1.15-.43-2.2-1.36-.81-.72-1.36-1.62-1.52-1.9-.16-.27-.02-.42.12-.56.13-.12.27-.32.4-.48.14-.16.18-.27.28-.45.09-.18.04-.34-.03-.48-.07-.13-.62-1.5-.86-2.04-.22-.53-.45-.45-.62-.46h-.53Z"/>
+              </svg>
+            </span>
+            <strong>WhatsApp</strong>
+          </a>
+          <a class="social-link instagram" href="https://www.instagram.com/phulpankharu" target="_blank" rel="noopener" aria-label="Open Instagram page">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M7.7 2.8h8.6a4.9 4.9 0 0 1 4.9 4.9v8.6a4.9 4.9 0 0 1-4.9 4.9H7.7a4.9 4.9 0 0 1-4.9-4.9V7.7a4.9 4.9 0 0 1 4.9-4.9Zm0 1.8a3.1 3.1 0 0 0-3.1 3.1v8.6a3.1 3.1 0 0 0 3.1 3.1h8.6a3.1 3.1 0 0 0 3.1-3.1V7.7a3.1 3.1 0 0 0-3.1-3.1H7.7Zm4.3 3.2a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Zm0 1.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Zm4.44-2.88a.98.98 0 1 1 0 1.96.98.98 0 0 1 0-1.96Z"/>
+              </svg>
+            </span>
+            <strong>Instagram</strong>
+          </a>
+          <a class="social-link facebook" href="https://www.facebook.com/phulpankharu" target="_blank" rel="noopener" aria-label="Open Facebook page">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M14.1 8.25V6.9c0-.65.43-.8.74-.8h1.88V2.86L14.13 2.84c-2.88 0-3.54 2.16-3.54 3.54v1.87H8.32v3.65h2.27v9.26h3.78V11.9h2.55l.34-3.65H14.1Z"/>
+              </svg>
+            </span>
+            <strong>Facebook</strong>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form">
+        <label for="contactName">Name</label>
+        <input id="contactName" type="text" placeholder="Your name">
+        <label for="contactPhone">Phone</label>
+        <input id="contactPhone" type="tel" placeholder="Mobile number">
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" rows="4" placeholder="Tell us what you need"></textarea>
+        <button type="submit">Send Enquiry</button>
+        <p class="order-message" id="contactMessageStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" hidden>
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button class="close-cart" type="button" aria-label="Close cart">Close</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">INR 0</strong>
+    </div>
+    <button class="checkout" type="button">Checkout</button>
+  </aside>
+
+  <section class="modal-backdrop" id="checkoutModal" hidden>
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="cart-head">
+        <h2 id="checkoutTitle">Checkout</h2>
+        <button class="close-checkout" type="button" aria-label="Close checkout">Close</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-grid">
+          <label>
+            Full name
+            <input name="name" type="text" required placeholder="Customer name">
+          </label>
+          <label>
+            Phone number
+            <input name="phone" type="tel" required placeholder="Mobile number">
+          </label>
+          <label class="full">
+            Delivery address
+            <textarea name="address" rows="3" required placeholder="House, area, city, pincode"></textarea>
+          </label>
+        </div>
+
+        <fieldset class="payment-box">
+          <legend>Payment option</legend>
+          <label class="payment-choice">
+            <input type="radio" name="payment" value="upi" checked>
+            UPI QR payment
+          </label>
+          <label class="payment-choice">
+            <input type="radio" name="payment" value="cod">
+            Cash on delivery
+          </label>
+        </fieldset>
+
+        <div class="upi-box" id="upiBox">
+          <img src="assets/upi-qr.png" alt="UPI QR code for Aniket Ghambir">
+          <div>
+            <strong>Pay Aniket Ghambir</strong>
+            <span>UPI ID: 9960996099@upi</span>
+            <span>Phone: 9960996099</span>
+            <label class="paid-check">
+              <input type="checkbox" id="paidConfirm">
+              I have completed UPI payment
+            </label>
+          </div>
+        </div>
+
+        <div class="order-summary" id="checkoutSummary"></div>
+        <button class="place-order" type="submit">Book Order</button>
+        <p class="order-message" id="orderMessage" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>PhulPankharu</span>
+    <span>Owner: Aniket Ghambir | 9960996099</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
