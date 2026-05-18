@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Barcodes | PhulPankharu</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f8f8;
+      padding: 24px;
+      color: #16395b;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 6px;
+      font-size: 1.6rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #627084;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #dfe7ec;
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .card h3 {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .card .meta {
+      font-size: 0.78rem;
+      color: #627084;
+      margin-bottom: 10px;
+    }
+    .card .price {
+      font-weight: 900;
+      color: #ee6d63;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .code-section {
+      margin-bottom: 10px;
+    }
+    .code-section label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #627084;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .card svg, .card canvas {
+      max-width: 100%;
+      height: auto;
+    }
+    .id-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      background: #f4f8f8;
+      border: 1px solid #dfe7ec;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .print-btn {
+      display: block;
+      margin: 28px auto 0;
+      padding: 12px 32px;
+      background: #16395b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .print-btn:hover { opacity: 0.9; }
+    @media print {
+      body { background: #fff; padding: 10px; }
+      .print-btn { display: none; }
+      .grid { gap: 12px; }
+      .card { border: 1px solid #ccc; box-shadow: none; }
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>PhulPankharu — Product Barcodes</h1>
+  <p class="subtitle">Print this page and scan barcodes or QR codes to test billing</p>
+  <div class="grid" id="grid"></div>
+  <button class="print-btn" onclick="window.print()">Print Barcodes</button>
+
+  <script>
+    const products = [
+      { id: 1, name: "Rainbow Pocket Tee Set", price: 599, category: "unisex", age: "2-3" },
+      { id: 2, name: "Garden Twirl Dress", price: 799, category: "girls", age: "4-5" },
+      { id: 3, name: "Little Explorer Dungarees", price: 899, category: "boys", age: "2-3" },
+      { id: 4, name: "Cloud Soft Pajama Pair", price: 699, category: "unisex", age: "6" },
+      { id: 5, name: "Picnic Shirt & Shorts", price: 749, category: "boys", age: "4-5" },
+      { id: 6, name: "Berry Bow Romper", price: 699, category: "girls", age: "2-3" },
+      { id: 7, name: "Navy Play Chinos", price: 649, category: "boys", age: "6" },
+      { id: 8, name: "Mint Weekend Hoodie", price: 849, category: "unisex", age: "4-5" }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    products.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h3>${p.name}</h3>
+        <div class="meta">${p.category} &middot; ${p.age} yrs</div>
+        <div class="price">INR ${p.price.toLocaleString("en-IN")}</div>
+        <div class="code-section">
+          <label>Barcode</label>
+          <svg class="barcode-${p.id}"></svg>
+        </div>
+        <div class="code-section">
+          <label>QR Code</label>
+          <canvas class="qr-${p.id}"></canvas>
+        </div>
+        <span class="id-badge">ID: ${p.id}</span>
+      `;
+      grid.appendChild(card);
+
+      JsBarcode(`.barcode-${p.id}`, String(p.id), {
+        format: "CODE128",
+        width: 2,
+        height: 50,
+        displayValue: true,
+        fontSize: 14,
+        margin: 6
+      });
+
+      QRCode.toCanvas(card.querySelector(`.qr-${p.id}`), String(p.id), {
+        width: 120,
+        margin: 1,
+        color: { dark: "#16395b" }
+      });
+    });
+  </script>
+</body>
+</html>
